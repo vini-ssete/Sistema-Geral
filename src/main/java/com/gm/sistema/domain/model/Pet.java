@@ -27,6 +27,7 @@ public class Pet {
     @Enumerated(EnumType.STRING)
     private Sexo sexo;
     private String raca;
+
     @ManyToOne
     private Tutor tutor;
 
