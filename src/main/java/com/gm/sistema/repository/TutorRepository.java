@@ -5,6 +5,7 @@
 package com.gm.sistema.repository;
 
 import com.gm.sistema.domain.model.Tutor;
+import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
@@ -15,4 +16,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface TutorRepository extends JpaRepository<Tutor, Object>{
     
+    Optional<Tutor> findByEmail(String email);
+
+    boolean existsByEmail(String email);
 }

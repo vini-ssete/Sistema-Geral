@@ -4,6 +4,7 @@
  */
 package com.gm.sistema.controller;
 
+import com.gm.sistema.domain.dto.LoginDTO;
 import com.gm.sistema.domain.model.Pet;
 import com.gm.sistema.domain.model.Sexo;
 import com.gm.sistema.domain.model.Tutor;
@@ -84,5 +85,20 @@ public class TutorController {
         return ResponseEntity.noContent().build();
     }
     
+     public TutorController(TutorService tutorService) {
+        this.tutorService = tutorService;
+    }
+
+    @PostMapping("/cadastro")
+    public ResponseEntity<Tutor> cadastrar(@RequestBody Tutor tutor) {
+        Tutor salvo = tutorService.cadastrar(tutor);
+        return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<Tutor> login(@RequestBody LoginDTO request) {
+        Tutor tutor = tutorService.login(request.email(), request.senha());
+        return ResponseEntity.ok(tutor);
+    }
 }
 
